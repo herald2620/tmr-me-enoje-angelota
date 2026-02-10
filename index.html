@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Angela 💙 ¿Aceptas?</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #e6f5ff, #ffe6f2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      width: 420px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      color: #5fa9ff;
+      font-size: 22px;
+    }
+
+    img {
+      width: 220px;
+      border-radius: 20px;
+      margin: 15px 0;
+    }
+
+    .buttons {
+      position: relative;
+      height: 90px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 12px 26px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background-color: #ff8acb;
+      color: white;
+      left: 60px;
+      z-index: 2;
+    }
+
+    #noBtn {
+      background-color: #9ecbff;
+      color: white;
+      right: 60px;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1 id="question">Angela 💙 ¿quieres acompañarme por una salchipapa? 🍟🥺</h1>
+
+    <!-- GIF Cinnamoroll -->
+    <img id="gif" src="https://media.tenor.com/hYBqTFdGpr0AAAAi/cinnashake-cinnamoroll.gif">
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="yes()">Sí 💖</button>
+      <button id="noBtn" onmouseover="escapeNo()">No 🙃</button>
+    </div>
+  </div>
+
+  <script>
+    let step = 0;
+    let yesScale = 1;
+
+    const preguntas = [
+      {
+        q: "Angela 💙 ¿quieres acompañarme por una salchipapa? 🍟",
+        gif: "https://tenor.com/lCMYvL78qmL.gif"
+      },
+      {
+        q: "¿Aunque sea para que me robes mi pollo mmhv? 🍟",
+        gif: "https://media1.tenor.com/m/2iBayblKJlsAAAAC/minecraft-minecraft-memes.gif"
+      },
+      {
+        q: "¿Aceptas caminata sin rumbo y chismes incluidos? 🚶‍♂️☁️",
+        gif: "https://media.tenor.com/cgByUMFw0r8AAAAi/minecraft-minecraft-steve.gif"
+      },
+      {
+        q: "¿y te dejarias meterte un ñete más después? 👀💙",
+        gif: "https://media.tenor.com/RN-LLX5h8uEAAAAi/i-was-a-jit-timeless.gif"
+      },
+      {
+        q: "Pregunta importante … ¿Por que no te bañas, Angelota cara de cuy? 🐹",
+        gif: "https://media1.tenor.com/m/oPMg1HbQihoAAAAC/minecraft-memes.gif"
+      }
+    ];
+
+    function escapeNo() {
+      const noBtn = document.getElementById("noBtn");
+      const x = Math.random() * 220 - 110;
+      const y = Math.random() * 60 - 30;
+
+      noBtn.style.transform = `translate(${x}px, ${y}px) scale(0.8)`;
+
+      yesScale += 0.12;
+      document.getElementById("yesBtn").style.transform = `scale(${yesScale})`;
+    }
+
+    function yes() {
+      step++;
+
+      if (step < preguntas.length) {
+        document.getElementById("question").innerText = preguntas[step].q;
+        document.getElementById("gif").src = preguntas[step].gif;
+        yesScale = 1;
+        document.getElementById("yesBtn").style.transform = "scale(1)";
+      } else {
+        document.querySelector(".card").innerHTML = `
+          <h1>¡SÍÍÍ! 💙💖</h1>
+          <img src="https://media.giphy.com/media/8cOkSOuvIChHNYOyP7/giphy.gif">
+          <p>
+            Cinnamoroll aprueba esto ☁️🐶<br>
+            Gracias por decir que sí, Angela 💘<br>
+            La salchipapa va por mi cuenta 😌🍟
+          </p>
+        `;
+      }
+    }
+  </script>
+
+</body>
+</html>
